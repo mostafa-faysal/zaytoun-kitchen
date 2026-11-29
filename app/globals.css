@@ -34,3 +34,5 @@
 }
 
 body { font-family: var(--font-display); font-size: 18px; line-height: 1.7; }
+
+html, body { overflow-x: clip; max-width: 100%; }

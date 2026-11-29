@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LINKS } from "./links";
 
-const LINKS = [["Menu", "/menu"], ["Gallery", "/gallery"], ["Private events", "/events"], ["About", "/about"], ["Contact", "/contact"]];
 
 export default function NavLinks() {
   const path = usePathname();
