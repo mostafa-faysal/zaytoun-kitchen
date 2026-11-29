@@ -1,26 +1,27 @@
 "use client";
-import { useEffect, useState } from "react";
-import { useMenuStore } from "@/stores/useMenuStore";
 import { useMenu } from "@/hooks/useMenu";
+import { useMenuStore } from "@/stores/useMenuStore";
 import Container from "@/components/common/Container";
 import MenuSearch from "./MenuSearch";
+import MenuTabs from "./MenuTabs";
 import MenuSection from "./MenuSection";
 
 export default function MenuList() {
-  const { query, setQuery } = useMenuStore();
-  const [debounced, setDebounced] = useState("");
-  useEffect(() => { const t = setTimeout(() => setDebounced(query), 250); return () => clearTimeout(t); }, [query]);
-  const { data, isLoading, isError } = useMenu(debounced);
-
+  const { query, category } = useMenuStore();
+  const { data, isLoading, isError } = useMenu(query.trim());
+  const sections = data?.sections ?? [];
+  const shown = category === "all" ? sections : sections.filter((s) => s.slug === category);
   return (
-    <>
-      <Container><MenuSearch value={query} onChange={setQuery} /></Container>
-      <Container className="grid items-start gap-x-[7vw] pb-[6vw] pt-[2vw] md:grid-cols-2">
-        {isLoading && <p className="font-ui text-sm text-info">Loading the menu...</p>}
-        {isError && <p className="font-ui text-sm text-error">Could not load the menu.</p>}
-        {data?.sections.length === 0 && <p className="font-ui text-sm text-info">Nothing matches "{debounced}".</p>}
-        {data?.sections.map((s) => <MenuSection key={s.section} title={s.section} items={s.items} />)}
-      </Container>
-    </>
+    <Container className="max-w-5xl">
+      <div className="sticky top-[88px] z-20 -mx-[5vw] flex flex-wrap items-center justify-between gap-4 border-b border-base-300 bg-base-100/95 px-[5vw] py-4 backdrop-blur">
+        <MenuTabs sections={sections} />
+        <MenuSearch />
+      </div>
+      {isLoading && <p className="py-10 text-info">Loading the menu...</p>}
+      {isError && <p className="py-10 text-error">The menu could not load. Please refresh.</p>}
+      {data && shown.length === 0 && <p className="py-10 text-info">No dish matches that search.</p>}
+      {shown.map((s) => <MenuSection key={s.slug} section={s} />)}
+      <p className="mt-10 font-ui text-xs text-info">Prices in EGP. Tell your server about any allergies.</p>
+    </Container>
   );
 }

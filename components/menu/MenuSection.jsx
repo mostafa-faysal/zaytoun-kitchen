@@ -1,10 +1,10 @@
 import MenuItem from "./MenuItem";
 
-export default function MenuSection({ title, items }) {
+export default function MenuSection({ section }) {
   return (
-    <div>
-      <h2 className="border-b border-primary pb-2.5 pt-10 font-ui text-[.78rem] font-normal uppercase tracking-[.3em] text-primary">{title}</h2>
-      {items.map((i) => <MenuItem key={i.id} {...i} />)}
-    </div>
+    <section id={section.slug} className="scroll-mt-32">
+      <h2 className="mb-2 mt-12 text-4xl italic">{section.section}</h2>
+      <ul>{section.items.map((i) => <MenuItem key={i.id} item={i} />)}</ul>
+    </section>
   );
 }

@@ -1,10 +1,14 @@
-export default function DishCard({ index, tag, name, note, price }) {
+import Photo from "@/components/common/Photo";
+
+export default function DishCard({ dish }) {
   return (
-    <article className="card rounded-none bg-base-100 p-8">
-      <small className="font-ui text-[.7rem] tracking-[.25em] text-secondary">{String(index).padStart(2, "0")} · {tag}</small>
-      <h3 className="my-2.5 text-3xl leading-tight">{name}</h3>
-      <p className="text-[.95rem] text-info">{note}</p>
-      <b className="mt-3.5 block font-normal text-primary">EGP {price}</b>
+    <article className="group">
+      <div className="overflow-hidden"><Photo name={dish.img} alt={dish.name} className="aspect-[4/5] w-full transition-transform duration-500 group-hover:scale-105" /></div>
+      <div className="mt-4 flex items-baseline justify-between gap-4">
+        <h3 className="text-2xl">{dish.name}</h3>
+        <span className="font-ui text-sm text-primary">EGP {dish.price}</span>
+      </div>
+      <p className="text-sm text-info">{dish.note}</p>
     </article>
   );
 }
